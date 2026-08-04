@@ -1,0 +1,29 @@
+{
+  "users": [
+    {
+      "name": "mo",
+      "url": "https://www.douban.com/people/215511521/statuses"
+    },
+    {
+      "name": "95267710",
+      "url": "https://www.douban.com/people/226713128/statuses"
+    },
+    {
+      "name": "迈迈",
+      "url": "https://www.douban.com/people/121778568/statuses"
+    }
+  ],
+
+
+  "email": {
+
+
+    "smtp_server": "smtp.163.com",
+
+    "smtp_port": 465,
+
+    "sender": "jacll9@163.com",
+
+    "receiver": "jacll9@163.com"
+  }
+}

@@ -52,7 +52,6 @@ class StateStorage:
     # ---------- Local ----------
 
     def _load_from_local(self):
-        print("Loading state from Gist...")
         if not LOCAL_STATE_FILE.exists():
             return {}
 
@@ -74,7 +73,7 @@ class StateStorage:
     # ---------- Gist ----------
 
     def _load_from_gist(self):
-        print("Saving state to Gist...")
+        print("Loading state from Gist...")
         url = f"https://api.github.com/gists/{self.gist_id}"
 
         headers = {
@@ -92,6 +91,7 @@ class StateStorage:
         return json.loads(content)
 
     def _save_to_gist(self, data):
+        print("Saving state to Gist...")
         url = f"https://api.github.com/gists/{self.gist_id}"
 
         headers = {

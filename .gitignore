@@ -22,7 +22,7 @@ playwright-report/
 test-results/
 
 # Runtime
-state.json
+#state.json
 
 # Cookies（千万不要上传）
 cookies/

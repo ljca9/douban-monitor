@@ -12,6 +12,11 @@ is_github = os.getenv("GITHUB_ACTIONS") == "true"
 
 class StateStorage:
     def __init__(self):
+        print("========== Storage ==========")
+        print("GIST_ID:", self.gist_id)
+        print("Has Token:", bool(self.gist_token))
+        print("Use Gist:", self.use_gist)
+        print("=============================")
         self.gist_token = os.getenv("GIST_TOKEN")
         self.gist_id = os.getenv("GIST_ID")
 
@@ -46,6 +51,7 @@ class StateStorage:
     # ---------- Local ----------
 
     def _load_from_local(self):
+        print("Loading state from Gist...")
         if not LOCAL_STATE_FILE.exists():
             return {}
 
@@ -67,6 +73,7 @@ class StateStorage:
     # ---------- Gist ----------
 
     def _load_from_gist(self):
+        print("Saving state to Gist...")
         url = f"https://api.github.com/gists/{self.gist_id}"
 
         headers = {

@@ -15,11 +15,6 @@ class StateStorage:
         self.gist_token = os.getenv("GIST_TOKEN")
         self.gist_id = os.getenv("GIST_ID")
 
-        print("========== Storage ==========")
-        print("GIST_ID:", self.gist_id)
-        print("Has Token:", bool(self.gist_token))
-        print("Use Gist:", self.use_gist)
-        print("=============================")
 
     @property
     def use_gist(self):
@@ -73,7 +68,6 @@ class StateStorage:
     # ---------- Gist ----------
 
     def _load_from_gist(self):
-        print("Loading state from Gist...")
         url = f"https://api.github.com/gists/{self.gist_id}"
 
         headers = {
@@ -91,7 +85,6 @@ class StateStorage:
         return json.loads(content)
 
     def _save_to_gist(self, data):
-        print("Saving state to Gist...")
         url = f"https://api.github.com/gists/{self.gist_id}"
 
         headers = {

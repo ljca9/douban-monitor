@@ -108,5 +108,7 @@ def main():
 
     storage.save(state)
 
+    print("Loaded state:", state)
+
 if __name__ == "__main__":
     main()

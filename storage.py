@@ -12,13 +12,14 @@ is_github = os.getenv("GITHUB_ACTIONS") == "true"
 
 class StateStorage:
     def __init__(self):
+        self.gist_token = os.getenv("GIST_TOKEN")
+        self.gist_id = os.getenv("GIST_ID")
+
         print("========== Storage ==========")
         print("GIST_ID:", self.gist_id)
         print("Has Token:", bool(self.gist_token))
         print("Use Gist:", self.use_gist)
         print("=============================")
-        self.gist_token = os.getenv("GIST_TOKEN")
-        self.gist_id = os.getenv("GIST_ID")
 
     @property
     def use_gist(self):

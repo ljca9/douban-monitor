@@ -106,7 +106,7 @@ def main():
 
         parser.close()
 
-        storage.save(state)
+    storage.save(state)
 
 if __name__ == "__main__":
     main()

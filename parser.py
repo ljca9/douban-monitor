@@ -36,15 +36,11 @@ class DoubanParser:
 
         page = self.context.new_page()
 
-        page.goto(
-            url,
-            wait_until="networkidle"
-        )
-
-
+        page.goto(url, wait_until="domcontentloaded")
 
         page.wait_for_selector(
-            "div.new-status.status-wrapper"
+            "div.new-status.status-wrapper",
+            timeout=15000
         )
 
         card = page.locator(

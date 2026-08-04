@@ -5,6 +5,8 @@ from parser import DoubanParser
 
 from notifier import EmailNotifier
 
+from storage import StateStorage
+
 CONFIG_FILE = Path("config.json")
 STATE_FILE = Path("state.json")
 
@@ -33,7 +35,9 @@ def main():
 
     config = load_json(CONFIG_FILE)
 
-    state = load_json(STATE_FILE)
+    storage = StateStorage()
+
+    state = storage.load()
 
     parser = DoubanParser()
 
@@ -64,8 +68,7 @@ def main():
 
                 old_sid = state.get(user["url"])
 
-                print("=" * 50)
-                print(user["name"])
+                print(f"[{user['name']}]")
                 print("Old:", old_sid)
                 print("New:", latest_sid)
 
@@ -103,10 +106,7 @@ def main():
 
         parser.close()
 
-        save_json(
-            STATE_FILE,
-            state
-        )
+        storage.save(state)
 
 if __name__ == "__main__":
     main()

@@ -1,0 +1,37 @@
+name: Douban Monitor
+
+on:
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          playwright install chromium
+
+      - name: Restore Cookie
+        shell: bash
+        run: |
+          mkdir -p cookies
+          cat > cookies/douban.json << 'EOF'
+          ${{ secrets.DOUBAN_STORAGE_STATE }}
+          EOF
+
+      - name: Run monitor
+        env:
+          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: |
+          python monitor.py

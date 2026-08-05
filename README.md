@@ -320,6 +320,16 @@ DOUBAN_STORAGE_STATE
 
 ---
 
+## 使用 Cron-job.org（可选）
+
+如果 GitHub Actions 的 `schedule` 存在延迟，可以使用 Cron-job.org 触发 `workflow_dispatch`。
+
+详细配置请参考：
+
+docs/cron-job.md
+
+---
+
 # License
 
 MIT License

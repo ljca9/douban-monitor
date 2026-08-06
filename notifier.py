@@ -28,12 +28,9 @@ class EmailNotifier:
         username
     ):
 
-        subject = "【豆瓣广播提醒】"
+        subject = f"{username} 发布了新的豆瓣广播"
 
-        content = (
-            f"{username} 发布了新的豆瓣广播。\n\n"
-            "请打开豆瓣查看。"
-        )
+        content = "请打开豆瓣查看。"
 
 
         message = MIMEText(
@@ -53,7 +50,7 @@ class EmailNotifier:
         )
 
         message["Subject"] = Header(
-            "【豆瓣广播提醒】",
+            subject,
             "utf-8"
         )
 

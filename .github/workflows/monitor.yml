@@ -3,9 +3,9 @@ name: Douban Monitor
 on:
   workflow_dispatch:
 
-#  schedule:
-#    # 每 5 分钟运行一次（UTC）
-#    - cron: "*/5 * * * *"
+concurrency:
+  group: douban-monitor
+  cancel-in-progress: true
 
 jobs:
   monitor:
@@ -22,14 +22,24 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright
+          restore-keys: |
+            ${{ runner.os }}-playwright
 
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          playwright install --with-deps chromium
+          playwright install chromium
 
-      - name: Restore Douban Cookie
+      - name: Restore Cookie
         shell: bash
         run: |
           mkdir -p cookies
@@ -37,7 +47,7 @@ jobs:
           ${{ secrets.DOUBAN_STORAGE_STATE }}
           EOF
 
-      - name: Run Monitor
+      - name: Run monitor
         env:
           EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           GIST_TOKEN: ${{ secrets.GIST_TOKEN }}
